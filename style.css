@@ -1,0 +1,82 @@
+/* Wolf Names Layout Designs: warm white, midnight blue and amber */
+:root{
+  /* layout idea: logo band on top; upload, rotate and download on the left; sheets in the middle; paper, size and font on the right */
+  --bg:#fbf5ea;--panel:#fffdf8;--ink:#1f2a44;--muted:#6b7089;--line:#eadfca;--field:#ffffff;--accent:#1f2a44;--amber:#e8922d;--amber-ink:#2b1a05;--warn:#b3402a;--ok:#1d6b5a;
+  --ui:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 var(--ui)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--side:1px solid var(--line)}
+.app{display:grid;grid-template-columns:210px minmax(0,1fr) 230px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"brand brand brand" "left stage right";height:100%}
+.brand{grid-area:brand;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 16px 8px;background:var(--ink);border-bottom:4px solid var(--amber)}
+.brand .logo{display:block;height:56px;width:auto;max-width:100%}
+.brand h1{margin:0;font-size:15px;line-height:1.2;letter-spacing:.12em;color:#fff7e8;font-weight:700;text-align:center}
+.side{background:var(--panel);padding:12px;overflow:auto;display:flex;flex-direction:column;gap:12px;font-size:12px;min-width:0}
+.side.left{grid-area:left;border-right:var(--side)}
+.side.right{grid-area:right;border-left:var(--side)}
+section{display:flex;flex-direction:column;gap:6px}
+label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink)}
+.two label{font-weight:600;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+label.upload{display:block;text-align:center;cursor:pointer;background:var(--amber);color:var(--amber-ink);border:2px solid var(--amber);border-radius:8px;padding:9px 8px;font-size:12px;letter-spacing:.1em}
+label.upload:hover{background:#f2a444}
+.sr:focus-visible+.hint,.sr:focus-visible{outline:none}
+section:focus-within label.upload{outline:2px solid var(--ink);outline-offset:2px}
+input[type=number],input[type=search],select{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid #d9cdb6;border-radius:6px;padding:5px 6px;font-size:12px;min-width:0}
+button{font:inherit;font-size:12px;cursor:pointer;color:var(--ink);background:var(--field);border:1px solid #d9cdb6;border-radius:6px;padding:5px 8px}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--ink);border-color:var(--ink);color:#fff7e8;font-weight:600}
+button.primary:hover:not(:disabled){background:#2c3b61}
+button.link{border:0;background:none;color:var(--ink);padding:0;text-align:left;font-size:12px;text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{margin:0;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.status{margin:0;font-size:12px;color:var(--ok);font-weight:600}
+.status.err{color:var(--warn)}
+details.rules{font-size:13px;margin-top:2px}
+details.rules summary{cursor:pointer;color:var(--muted)}
+details.rules table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12px}
+details.rules th,details.rules td{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}
+details.rules th{color:var(--muted);font-weight:600}
+.stage{grid-area:stage;padding:14px;overflow:auto;min-width:0}
+.info{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-size:12px;background:#fff1d8;color:var(--amber-ink);border:1px solid #f0cf94;border-radius:99px;padding:2px 10px}
+.warn{margin:0 0 10px;font-size:13px;color:var(--warn)}
+.pages{display:flex;flex-direction:column;align-items:center;gap:24px}
+.pagewrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pagewrap svg{display:block;background:#fffefb;box-shadow:0 1px 10px rgba(31,42,68,.25)}
+.cap{font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media (max-width:980px){
+  .app{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"brand" "left" "right" "stage";height:auto}
+  .side.left,.side.right{border:0;border-bottom:var(--side)}
+  .brand .logo{height:72px}
+}
+label.chk{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;cursor:pointer}
+label.chk input{width:14px;height:14px;margin:0;accent-color:var(--ink)}
+label.upload.small{background:transparent;color:var(--ink);border:2px solid var(--amber);padding:6px 8px;font-size:11px}
+label.upload.small:hover{background:#fff1d8}
+button.toggle{font-weight:700;letter-spacing:.08em;padding:6px}
+button.toggle[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+
+input[type=search]#fontSearch{margin-bottom:6px}
+select[size]:not([size="1"]){padding:4px}
+
+.hint:empty,.info:empty,.warn:empty,.status:empty{display:none}
+
+textarea#pasteBox{width:100%;box-sizing:border-box;font:inherit;font-size:12px;padding:6px;border:1px solid #d9cdb6;border-radius:6px;background:var(--field);color:var(--ink);resize:vertical;margin-bottom:6px}
+input[type=search]#tamilSearch{margin-bottom:6px}
+#pasteBtn{width:100%}
+
+input[type=range]{width:100%;accent-color:var(--amber,#e8922d);margin:0 0 6px}
+#crownBox label b{font-weight:700;color:var(--ink)}
+table.sizes{width:100%;border-collapse:collapse;font-size:11px}
+table.sizes th{text-align:left;font-weight:600;padding:2px 2px}
+table.sizes td{padding:2px}
+table.sizes input{width:100%;box-sizing:border-box;padding:3px 4px;font-size:11px}
+
+button.wide{width:100%;margin-top:6px;text-align:center}

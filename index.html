@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolf Names Layout Designs</title>
+<meta name="claude:search" content="Wolf Names Layout Designs lays out a list of names on A4, A3 or custom sheets. Upload a Word, Notepad or PDF names file and serial numbers and underlines are removed. Each name gets a preset width and height in inches based on its length, or a manual size. Rotate the sheet and download all sheets as a ZIP of PSD or CorelDRAW-ready files. Has a cyan wolf logo at the top.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="brand">
+    <img class="logo" src="logo.png" alt="Wolf logo">
+    <h1>WOLF NAMES LAYOUT DESIGNS</h1>
+  </header>
+
+  <aside class="side left">
+    <section>
+      <label class="upload" for="fileIn">UPLOAD NAMES FILE</label>
+      <input type="file" id="fileIn" class="sr" accept=".docx,.txt,.csv,.pdf">
+      <p class="hint" id="fileName"></p>
+    </section>
+
+    <section>
+      <label for="pasteBox">Paste names</label>
+      <textarea id="pasteBox" rows="4" placeholder="Paste names here, one per line"></textarea>
+      <button type="button" id="pasteBtn">USE PASTED NAMES</button>
+    </section>
+
+    <section>
+      <label>Sheet rotating</label>
+      <button type="button" id="rotate">Rotate sheet 90°</button>
+    </section>
+
+    <section>
+      <label>Crown</label>
+      <button type="button" id="crownBtn" class="toggle" aria-pressed="false">CROWN OFF</button>
+      <div id="crownBox" hidden>
+        <label class="upload small" for="crownFile">UPLOAD CROWN PNG</label>
+        <input type="file" id="crownFile" class="sr" accept="image/png,.png">
+        <p class="hint" id="crownNote"></p>
+        <button type="button" class="wide" id="crownReset" hidden>Use the built-in crown</button>
+        <button type="button" class="wide" id="crownAdjReset">Reset all crowns</button>
+      </div>
+    </section>
+
+    <section>
+      <label for="expFmt">Download</label>
+      <select id="expFmt" aria-label="File type">
+        <option value="psd">PSD</option>
+        <option value="cdr">CDR</option>
+      </select>
+      <button type="button" class="primary" id="btnZip">Download ZIP</button>
+      <p class="hint" id="expNote"></p>
+    </section>
+    <p class="status" id="status" role="status"></p>
+  </aside>
+
+  <main class="stage">
+    <p class="info" id="sheetInfo"></p>
+    <div class="chips" id="sizeSummary"></div>
+    <p class="warn" id="layoutWarn"></p>
+    <div class="pages" id="pagesHost"></div>
+  </main>
+
+  <aside class="side right">
+    <section>
+      <label for="paper">Paper size</label>
+      <select id="paper">
+        <option>A4</option>
+        <option>A3</option>
+        <option>Letter</option>
+        <option>Custom</option>
+      </select>
+      <p class="hint" id="paperDims"></p>
+      <div class="two" id="customPaper" hidden>
+        <div><label for="paperW">Width (in)</label><input type="number" id="paperW" value="8.27" min="1" step="any"></div>
+        <div><label for="paperH">Height (in)</label><input type="number" id="paperH" value="11.69" min="1" step="any"></div>
+      </div>
+    </section>
+
+    <section>
+      <label for="sizeMode">Name size</label>
+      <select id="sizeMode">
+        <option value="auto">Automatic by name length</option>
+        <option value="manual">Manual</option>
+      </select>
+      <div id="sizeEdit" hidden>
+        <table class="sizes"><thead><tr><th>Size</th><th>Width</th><th>Height</th></tr></thead><tbody id="rulesBody"></tbody></table>
+        <button type="button" class="wide" id="sizeReset">Reset sizes</button>
+      </div>
+      <label for="gapIn" style="margin-top:12px">Space between names (in)</label>
+      <input type="number" id="gapIn" value="0.4" min="0.05" step="0.05">
+    </section>
+
+    <section>
+      <label for="font">Font</label>
+      <input type="search" id="fontSearch" placeholder="Search font name…" autocomplete="off" spellcheck="false">
+      <select id="font"></select>
+      <label for="fontStyle">English font style</label>
+      <select id="fontStyle">
+        <option value="regular">Regular</option>
+        <option value="bold" selected>Bold</option>
+        <option value="italic">Italic</option>
+        <option value="bolditalic">Bold Italic</option>
+      </select>
+      <button type="button" class="wide" id="btnAllFonts">Load all fonts from this computer</button>
+      <p class="hint" id="fontNote"></p>
+      <div id="tamilRow">
+        <label for="tamilFont">Tamil names font</label>
+        <input type="search" id="tamilSearch" placeholder="Search Tamil font…" autocomplete="off" spellcheck="false">
+        <select id="tamilFont"></select>
+        <label for="tamilStyle">Tamil font style</label>
+        <select id="tamilStyle">
+          <option value="regular" selected>Regular</option>
+          <option value="bold">Bold</option>
+          <option value="italic">Italic</option>
+          <option value="bolditalic">Bold Italic</option>
+        </select>
+        <p class="hint" id="tamilNote"></p>
+      </div>
+    </section>
+
+    <section>
+      <label>Letter case</label>
+      <label class="chk"><input type="checkbox" id="caseUpper"> ALL LETTERS UPPERCASE</label>
+      <label class="chk"><input type="checkbox" id="caseTitle"> First letter capital only</label>
+    </section>
+  </aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="ag-psd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
